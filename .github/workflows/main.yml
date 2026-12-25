@@ -1,0 +1,26 @@
+name: My Pipeline
+
+# Run only when code is pushed to the main branch
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Install Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Check code for syntax errors
+        run: node --check app.js
+
+      - name: Run the app
+        run: node app.js
